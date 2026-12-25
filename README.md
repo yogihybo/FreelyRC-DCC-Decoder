@@ -50,6 +50,8 @@ speed table, functions by consist address, directional light mapping.
 
 ## Licence
 
-`core/`, `target/` and `build.py` are original code; pin maps and flash layout
-were read from AM32 (GPL-3.0). `vendor/` is Artery's chip support package, under
-the terms in its file headers.
+GPL-3.0, see [LICENSE](LICENSE). Pin maps and flash layout were read from AM32,
+which is also GPL-3.0.
+
+`vendor/` is not covered by it. Those files are the chip support package from
+Artery (and Arm's CMSIS headers), under the terms in their file headers.
