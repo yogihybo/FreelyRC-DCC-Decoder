@@ -5,7 +5,7 @@ Nothing here has been measured on a board.
 
 ## Which board
 
-AM32 has two FreelyRC targets. The configurator shows the name.
+AM32 has two FreelyRC targets. The configurator shows the name in capitals.
 
 | | `FreelyRC` (FREELYRC_F421) | `FreelyRC2` (FREELYRC_V2_F421) |
 |---|---|---|
@@ -20,27 +20,13 @@ AM32 has two FreelyRC targets. The configurator shows the name.
 A board marked GMRC-2-5S-25A may or may not be one of these. Confirm the
 target name before flashing: a wrong pin map can short the MOSFETs.
 
-## Wiring
+Wiring, flashing and first power-up are in the [README](../README.md).
 
-    rail A --+-- ~ bridge + --+-- ESC battery +
-             |             cap |
-    rail B --|-- ~ bridge - --+-- ESC battery - / ground
-             |
-             +-- 22k --+-- ESC signal pad
-                       |
-                      5.6k
-                       |
-                      ESC ground
+## Parts values
 
-    motor brushes -> phase A and phase B (insulated from the chassis)
-    lamp or LED + resistor -> between bridge + and phase C
-
-- Bridge: 1A or more. Cap: start at 100uF 35V. A large cap can upset
-  programming-track reads.
 - The divider gives about 3.0V at 15V track. The 22k also limits pin current
   if the voltage runs high.
-- 2-5S means 21V maximum. Set the command station to 14-16V.
-- Bench-test first on a current-limited supply.
+- 100uF is a starting value. A larger one can upset programming-track reads.
 
 ## Why a divider and not a 2N7000
 
@@ -50,25 +36,8 @@ The AM32 bootloader checks the signal pad at every power-up:
 - Held high: it stays in the bootloader and the loco is dead.
 
 An open-drain 2N7000 reads high whenever its rail is low or the signal is
-missing. The divider rests low, which is the safe state.
-
-## First power-up
-
-1. Connect the ESC to the AM32 configurator and note the target name. Go on
-   only if it is `FreelyRC` (v1 image) or `FreelyRC2` (v2 image).
-2. Save a copy of its settings, and download the matching stock AM32 hex so you
-   can go back.
-3. Flash the matching `build/*.hex` as a local file. Do not erase the settings
-   page: the bootloader needs it.
-4. Bench supply at 12V with a 200mA limit, **no motor**, DCC divider connected.
-   Current should stay at a few tens of mA. If it hits the limit, stop.
-5. Check F0 switches phase C.
-6. Fit the motor, wheels off the track, address 3, and creep up from step 1.
-7. Read a CV on the programming track.
-8. If it runs away or surges, set CV115 = 0 and CV114 = 0 (plain voltage
-   control), then tune CV112, CV114 and CV115 in that order.
-
-Swap the two motor wires if it runs backwards.
+missing. The divider rests low, which is the safe state. On a plain DC supply
+that means rail A must be the negative side.
 
 ## How the firmware handles the traps
 
@@ -84,6 +53,10 @@ Swap the two motor wires if it runs backwards.
    phase A high for about 0.15ms with B floating. Whether filtering on those
    pins needs a longer CV112 is unknown.
 6. The slow page erase is done ahead of time, at standstill.
+7. The AM32 configurator writes one continuous image and fills the gaps with
+   0xFF, so flashing blanks the CV pages and the defaults are loaded next time.
+   It keeps the AM32 settings page, and refuses a file whose name does not match
+   the board unless "Ignore current mcu layout" is ticked.
 
 ## Not protected against
 

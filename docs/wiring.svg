@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" font-family="Arial, Helvetica, sans-serif" font-size="15" role="img" aria-label="Wiring diagram: track rails to bridge rectifier, capacitor, ESC, motor and light">
+<rect width="1040" height="520" fill="#fff"/>
+<g fill="none" stroke-width="3">
+<path stroke="#555" d="M90 170H230M90 250H230"/>
+<path stroke="#c62828" d="M330 170H590M500 170V70H980V400H940"/>
+<path stroke="#111" d="M330 250H590"/>
+<path stroke="#1565c0" d="M150 250V350H200M290 350H590"/>
+<path stroke="#111" d="M400 440H590"/>
+<path stroke="#1565c0" d="M400 350V360"/>
+<path stroke="#111" d="M400 430V440"/>
+<path stroke="#ef6c00" d="M770 170H870V186M770 260H870V244"/>
+<path stroke="#7b1fa2" d="M770 400H812M836 400H862"/>
+<path stroke="#c62828" d="M450 170V203"/><path stroke="#111" d="M450 217V250"/>
+</g>
+<g stroke="#111" stroke-width="2.5" fill="#fff">
+<rect x="230" y="135" width="100" height="150" fill="#eee"/>
+<rect x="590" y="120" width="180" height="350" fill="#e8f5e9"/>
+<rect x="200" y="337" width="90" height="26"/>
+<rect x="387" y="360" width="26" height="70"/>
+<circle cx="870" cy="215" r="30"/>
+<rect x="862" y="387" width="78" height="26"/>
+<path d="M430 203H470" stroke-width="4"/><path d="M430 217H470" stroke-width="4"/>
+<path d="M836 388V412L814 400Z" fill="#ffeb3b"/><path d="M813 387V413"/>
+</g>
+<g fill="#111"><circle cx="150" cy="250" r="5"/><circle cx="500" cy="170" r="5"/><circle cx="450" cy="170" r="5"/><circle cx="450" cy="250" r="5"/><circle cx="400" cy="350" r="5"/>
+<text x="20" y="175" font-weight="bold">Rail B</text><text x="20" y="255" font-weight="bold">Rail A</text>
+<text x="280" y="120" text-anchor="middle" font-weight="bold">Bridge rectifier</text>
+<g font-size="18"><text x="238" y="176">~</text><text x="238" y="256">~</text><text x="312" y="176">+</text><text x="314" y="256">−</text></g>
+<text x="422" y="198" text-anchor="end">+</text>
+<text x="476" y="206" font-size="13">100 µF</text><text x="476" y="222" font-size="13">35 V</text>
+<text x="245" y="355" text-anchor="middle">22k</text><text x="425" y="400">5.6k</text>
+<text x="680" y="108" text-anchor="middle" font-weight="bold">AM32 ESC</text>
+<text x="600" y="175">Battery +</text><text x="600" y="255">Battery −</text><text x="600" y="355">Signal</text><text x="600" y="445">Ground</text>
+<g text-anchor="end"><text x="762" y="175">Phase A</text><text x="762" y="265">Phase B</text><text x="762" y="405">Phase C</text></g>
+<text x="870" y="221" text-anchor="middle" font-weight="bold">M</text>
+<text x="910" y="212" font-size="13">Motor</text>
+<text x="901" y="405" text-anchor="middle">1k</text><text x="824" y="375" text-anchor="middle" font-size="13">LED</text><text x="880" y="440" text-anchor="middle" font-size="13">Headlight (F0)</text>
+<text x="740" y="60" text-anchor="middle" font-size="13">Track + to the light (not to 3.3 V or 5 V)</text>
+<text x="20" y="500" font-size="13">Dots are joints. The two black wires are the same ground. It must never touch a rail, the chassis or the command station.</text></g>
+</svg>
